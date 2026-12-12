@@ -1,0 +1,73 @@
+services:
+  collector:
+    build: ./collector
+    container_name: syspet-collector
+    restart: unless-stopped
+    volumes:
+      - syspet-data:/data
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/hostfs:ro
+      - /var/log:/host-logs:ro
+    environment:
+      INTERVAL: "5"
+      CPU_TIRED: "70"
+      DISK_HUNGRY: "15"
+      TEMP_FEVER: "80"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  brain:
+    build: ./brain
+    container_name: syspet-brain
+    restart: unless-stopped
+    volumes:
+      - syspet-data:/data
+    environment:
+      INTERVAL: "15"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - collector
+
+  guard:
+    build: ./guard
+    container_name: syspet-guard
+    restart: unless-stopped
+    volumes:
+      - syspet-data:/data
+      - /proc:/host/proc:ro
+      - /var/log:/host-logs:ro
+      - /etc:/host-etc:ro
+    environment:
+      INTERVAL: "15"
+      WATCH_FILES: "/host-etc/passwd /host-etc/group"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - collector
+
+  web:
+    build: ./web
+    container_name: syspet-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - syspet-data:/usr/share/nginx/html/data:ro
+    depends_on:
+      - collector
+      - brain
+      - guard
+
+volumes:
+  syspet-data:

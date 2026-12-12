@@ -1,0 +1,15 @@
+
+# Live generated data
+data/*
+
+# Keep the data folder in Git
+!data/.gitkeep
+
+# Backup files
+*.backup
+*.backup2
+*.bak
+
+# Temporary files
+*.tmp
+*.log

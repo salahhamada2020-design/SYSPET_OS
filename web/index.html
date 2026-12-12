@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>SysPet — Your computer has feelings</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">⌘</span><span>SysPet<small>YOUR COMPUTER HAS FEELINGS</small></span></a>
+      <div class="live"><span class="pulse"></span><span id="connection">Connecting to your computer…</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">SYSTEM COMPANION / LIVE MONITOR</p>
+          <h1>How is your<br><span>computer feeling?</span></h1>
+          <p class="sub">A little check-in from the machine that does everything for you.</p>
+        </div>
+        <div class="pet-card">
+          <div class="pet-glow"></div>
+          <div class="pet-face" id="petFace">(^_^)</div>
+          <div class="pet-name" id="petName">BYTE</div>
+          <div class="mood-pill" id="moodPill">HAPPY</div>
+          <p id="moodReason">Waiting for the first system reading…</p>
+          <div class="pet-foot">SYS • PET • 001</div>
+        </div>
+      </section>
+
+      <section class="section-heading"><div><p class="eyebrow">RIGHT NOW</p><h2>System vitals</h2></div><span class="updated" id="updated">Waiting for data</span></section>
+      <section class="metrics">
+        <article class="metric"><div class="metric-top"><span>CPU usage</span><span class="metric-icon">⌁</span></div><strong id="cpu">—</strong><div class="meter"><i id="cpuBar"></i></div><small>Processor activity</small></article>
+        <article class="metric"><div class="metric-top"><span>Memory</span><span class="metric-icon">▦</span></div><strong id="memory">—</strong><div class="meter"><i id="memoryBar"></i></div><small>RAM currently used</small></article>
+        <article class="metric"><div class="metric-top"><span>Disk free</span><span class="metric-icon">▤</span></div><strong id="disk">—</strong><div class="meter"><i id="diskBar"></i></div><small>Available filesystem space</small></article>
+        <article class="metric"><div class="metric-top"><span>Temperature</span><span class="metric-icon">♨</span></div><strong id="temp">—</strong><div class="meter"><i id="tempBar"></i></div><small>First available thermal sensor</small></article>
+      </section>
+
+      <section class="columns">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>CPU history</h2></div><span class="tag">LIVE</span></div>
+          <div class="chart-wrap"><canvas id="historyChart"></canvas></div>
+          <p class="hint">Measurements collected by the Bash service. The chart updates as new samples arrive.</p>
+        </article>
+        <article class="panel brain-panel">
+          <div class="panel-heading"><div><p class="eyebrow">30-MINUTE OUTLOOK</p><h2>The brain says…</h2></div><span class="brain-icon">✳</span></div>
+          <div class="prediction-state" id="predictionState">Learning</div>
+          <p id="predictionReason">The brain needs a few measurements before making a prediction.</p>
+          <div class="prediction-number"><strong id="predictedCpu">—</strong><span>estimated CPU trend</span></div>
+          <small id="predictionMethod">Simple trend model</small>
+        </article>
+      </section>
+
+      <section class="columns lower">
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">THE CREATURE</p><h2>Mood guide</h2></div></div>
+          <div class="mood-grid">
+            <div><b>(^_^)</b><span>Happy</span></div><div><b>(-_-)z</b><span>Tired</span></div>
+            <div><b>(o_o)~</b><span>Hungry</span></div><div><b>(>_<)</b><span>Feverish</span></div>
+            <div><b>(O_O)!</b><span>Scared</span></div><div><b>(._.)?</b><span>Worried</span></div>
+            <div><b>(u_u)</b><span>Sleeping</span></div>
+          </div>
+        </article>
+        <article class="panel alerts-panel">
+          <div class="panel-heading"><div><p class="eyebrow">KEEP AN EYE OUT</p><h2>Recent alerts</h2></div><span class="tag" id="alertCount">0 EVENTS</span></div>
+          <div id="alerts" class="alerts-list"><p class="empty">No alerts yet. Your guard dog is on watch.</p></div>
+        </article>
+      </section>
+      <footer><span>SYSPET / OPERATING SYSTEMS PROJECT</span><span><a href="report.html" style="color:#70e0c0">LAST-HOUR REPORT ↗</a> · LOCAL SYSTEM MONITOR</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
