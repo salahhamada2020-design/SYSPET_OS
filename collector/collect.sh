@@ -167,7 +167,11 @@ while true; do
   # Create compact JSON history for the browser; retain the latest 120 samples.
   tail -n 120 "$CSV" |
     awk -F, '
-      NR>1 {
+
+
+
+    
+  $1 ~ /^[0-9]+$/ {
         temp=$8
         if (temp=="" || temp=="null") temp="null"
         printf "%s{\"epoch\":%s,\"timestamp\":\"%s\",\"cpu_percent\":%s,\"memory_percent\":%s,\"disk_free_percent\":%s,\"temperature_c\":%s}",
