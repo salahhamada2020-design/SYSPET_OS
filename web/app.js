@@ -46,10 +46,18 @@ getJSON('../data/alerts.json').catch(()=>[])
     showPet(current.mood,current.reason);
     $('updated').textContent='Updated '+new Date(current.epoch*1000).toLocaleTimeString();
     renderAlerts(alerts);
-    // Any active security event from the guard dog makes the creature scared.
-    const securityEvent = alerts.some(a => a.source === 'guard');
-    if(securityEvent) showPet('scared','The guard dog detected a security event. Review the recent alerts.');
-    if(history)renderChart(history.rows||[]);
+    // Only recent security events make the creature scared.
+const securityEvent = alerts.some(a =>
+  a.source === 'guard' &&
+  Number.isFinite(Date.parse(a.time)) &&
+  Date.now() - Date.parse(a.time) <= 20000 &&
+  Date.now() - Date.parse(a.time) >= 0
+);
+
+if (securityEvent) {
+  showPet('scared', 'The guard dog detected a recent security event. Review the recent alerts.');
+}
+
     try{
    const p=await getJSON('../data/prediction.json');
       $('predictionState').textContent=p.status==='trouble'?'Potential trouble':'Looking stable';
